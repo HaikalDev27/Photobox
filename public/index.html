@@ -8,15 +8,23 @@
 </head>
 <body>
 
-  <div class="main-menu">
-    <img src="./SNAP.png" alt="Logo SNAP" class="logo" />
+  <!-- ── MAIN MENU ── -->
+  <div class="main-menu" id="mainMenu">
+    <img src="./BOOM.png" alt="Logo BOOM" class="logo" />
     <button id="startBtn" class="big">Mulai Sesi</button>
+    <!-- Indikator status Google Drive -->
+    <div id="gdriveStatus" class="gdrive-status">
+      <span id="gdriveStatusDot" class="status-dot"></span>
+      <span id="gdriveStatusText">Memeriksa Google Drive…</span>
+      <a href="/gdrive/auth" id="gdriveAuthLink" class="gdrive-auth-link hidden" target="_blank">Hubungkan Google Drive</a>
+    </div>
   </div>
 
-  <h1 class="navTitle">SNAP || Capture the Moment, Create the Story</h1>
+  <h1 class="navTitle">BOOM || Capture the Moment, Create the Story</h1>
 
   <div id="fiveMinTimer" class="five-min-timer hidden"></div>
 
+  <!-- ── TEMPLATE STAGE ── -->
   <div id="stage-template" class="stage hidden">
     <h1 class="title">Silahkan Pilih Template</h1>
 
@@ -41,6 +49,7 @@
     </div>
   </div>
 
+  <!-- ── CAMERA STAGE ── -->
   <div id="stage-camera" class="stage hidden">
     <h1 class="title">Siap Memotret Template: <span id="currentTemplateName">template1.png</span></h1>
     <div class="live-row">
@@ -51,12 +60,22 @@
           <label>Resolution: <strong>1280×720</strong></label>
           <div class="gridButton">
             <button id="captureBtn" class="big">Mulai Pemotretan</button>
-            <button id="backBtn" class="primary">Kembali Pilih Template</button>
+            <button id="backBtn" style="
+                background:linear-gradient(90deg,var(--accent),#00ffa6);
+                color:#002;
+                padding:12px 20px;
+                font-weight:700;
+                border:none;
+                border-radius:10px;
+                cursor:pointer;
+            ">Kembali Pilih Template</button>
+            <!-- Tombol akhiri sesi muncul setelah ada foto tersimpan -->
+            <button id="endSessionBtn" class="end-session-btn hidden">🏁 Akhiri Sesi &amp; Upload</button>
           </div>
         </div>
 
         <div class="gallery">
-          <h4>Saved (auto-update)</h4>
+          <h4>Tersimpan di Sesi Ini (<span id="savedCount">0</span> foto)</h4>
           <div id="savedList"></div>
         </div>
       </div>
@@ -65,22 +84,64 @@
     <div id="countdown" class="countdown"></div>
   </div>
 
+  <!-- ── PREVIEW POPUP ── -->
   <div id="previewPopup" class="popup hidden">
     <div class="popup-inner">
       <img id="previewFinal" alt="preview result" />
       <div class="popup-actions">
-        <button id="saveBtn" class="green">Simpan</button>
-        <button id="retakeBtn" class="red">Ulangi</button>
+        <button id="saveBtn" class="green">💾 Simpan</button>
+        <button id="retakeBtn" class="red">🔄 Ulangi</button>
       </div>
     </div>
   </div>
+
+  <!-- ── QR CODE SCREEN ── -->
+  <div id="stage-qr" class="stage qr-stage hidden">
+    <div class="qr-container">
+
+      <!-- State: uploading -->
+      <div id="qrUploading" class="qr-state">
+        <div class="qr-spinner"></div>
+        <h2>Mengupload foto ke Google Drive…</h2>
+        <p id="uploadProgress" class="qr-sub">Mohon tunggu sebentar</p>
+      </div>
+
+      <!-- State: success — tampilkan QR -->
+      <div id="qrSuccess" class="qr-state hidden">
+        <h2 class="qr-title">📸 Sesi Selesai!</h2>
+        <p class="qr-sub">Scan QR Code untuk mengambil semua foto kamu</p>
+        <div class="qr-code-wrap">
+          <img id="qrCodeImg" alt="QR Code Google Drive" />
+        </div>
+        <p id="qrFolderLink" class="qr-link"></p>
+        <p class="qr-sub" id="qrFileCount"></p>
+        <div class="qr-actions">
+          <button id="qrDoneBtn" class="primary qr-done-btn">✅ Sudah Discan — Mulai Sesi Baru</button>
+        </div>
+        <!-- Countdown restart otomatis -->
+        <p class="qr-auto-restart">Sesi baru otomatis dimulai dalam <strong id="qrCountdown">60</strong> detik</p>
+      </div>
+
+      <!-- State: error -->
+      <div id="qrError" class="qr-state hidden">
+        <h2 style="color:#ff4d7e">❌ Upload Gagal</h2>
+        <p id="qrErrorMsg" class="qr-sub"></p>
+        <div class="qr-actions">
+          <button id="qrRetryBtn" class="primary">🔄 Coba Lagi</button>
+          <button id="qrSkipBtn" class="red">⏭ Lewati &amp; Mulai Sesi Baru</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
   <footer style="text-align:center; padding:10px; font-size:14px; color:#666;">
     &copy; 2025 Multimedia SCADA - All rights reserved.
   </footer>
+
   <script src="app.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
-
 </body>
 </html>

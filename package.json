@@ -12,6 +12,8 @@
   "dependencies": {
     "express": "^5.1.0",
     "fs": "^0.0.1-security",
-    "nodemon": "^3.1.11"
+    "googleapis": "^173.0.0",
+    "nodemon": "^3.1.11",
+    "qrcode": "^1.5.4"
   }
 }

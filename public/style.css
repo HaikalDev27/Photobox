@@ -16,6 +16,7 @@ body{
   padding:20px;
 }
 
+/* ── MAIN MENU ── */
 .main-menu{
   background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);
   display:flex;
@@ -27,16 +28,16 @@ body{
 }
 
 .logo{
-  width: 500px;
-  height: 230px;
-  object-fit: cover;
-  margin: -40px;
+  width:500px;
+  height:230px;
+  object-fit:cover;
+  margin:-40px;
 }
 
 #startBtn{
   background:linear-gradient(90deg,var(--accent),#00ffa6);
   color:#002;
-  font-size: 50px;
+  font-size:50px;
   font-weight:700;
   border:none;
   border-radius:10px;
@@ -45,41 +46,73 @@ body{
 }
 
 @keyframes shake {
-    0% { transform: rotate(0deg) translate(0, 0); }
-    10% { transform: rotate(5deg) translate(-3px, 3px); }
-    20% { transform: rotate(-5deg) translate(3px, -3px); }
-    30% { transform: rotate(4deg) translate(-2px, 4px); }
-    40% { transform: rotate(-4deg) translate(2px, -4px); }
-    50% { transform: rotate(3deg) translate(-3px, 3px); }
-    60% { transform: rotate(-3deg) translate(3px, -3px); }
-    70% { transform: rotate(2deg) translate(-2px, 2px); }
-    80% { transform: rotate(-2deg) translate(2px, -2px); }
-    90% { transform: rotate(1deg) translate(-1px, 1px); }
-    100% { transform: rotate(0deg) translate(0, 0); }
+  0%   { transform: rotate(0deg) translate(0,0); }
+  10%  { transform: rotate(5deg) translate(-3px,3px); }
+  20%  { transform: rotate(-5deg) translate(3px,-3px); }
+  30%  { transform: rotate(4deg) translate(-2px,4px); }
+  40%  { transform: rotate(-4deg) translate(2px,-4px); }
+  50%  { transform: rotate(3deg) translate(-3px,3px); }
+  60%  { transform: rotate(-3deg) translate(3px,-3px); }
+  70%  { transform: rotate(2deg) translate(-2px,2px); }
+  80%  { transform: rotate(-2deg) translate(2px,-2px); }
+  90%  { transform: rotate(1deg) translate(-1px,1px); }
+  100% { transform: rotate(0deg) translate(0,0); }
 }
 
+/* ── Google Drive status indicator ── */
+.gdrive-status{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:14px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+.status-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#555;
+  flex-shrink:0;
+}
+.status-dot.connected    { background:#00ff9d; box-shadow:0 0 6px #00ff9d; }
+.status-dot.disconnected { background:#ff4d7e; box-shadow:0 0 6px #ff4d7e; }
+
+.gdrive-auth-link{
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:600;
+  border:1px solid var(--accent);
+  border-radius:6px;
+  padding:3px 10px;
+  font-size:13px;
+}
+.gdrive-auth-link:hover{ background:rgba(0,234,255,0.08); }
+
+/* ── TYPOGRAPHY ── */
 .navTitle{
   text-align:center;
   font-size:32px;
-  margin-bottom:20px;
+  margin-bottom:10px;
   letter-spacing:1px;
   text-shadow:0 0 16px rgba(0,230,255,0.2);
-  z-index: 100;
+  z-index:100;
 }
 
 .title{
   text-align:center;
   font-size:28px;
-  margin:6px 0 16px 0;
+  margin:3px 0 16px 0;
   letter-spacing:0.5px;
   text-shadow:0 0 12px rgba(0,230,255,0.12);
 }
 
-/* STAGES */
+/* ── STAGES ── */
 .stage{max-width:1200px;margin:0 auto}
 .hidden{display:none !important}
 
-/* carousel */
+/* ── CAROUSEL ── */
 .carousel{
   display:flex;
   align-items:center;
@@ -99,8 +132,8 @@ body{
 }
 
 .carousel-view{
-  width: 320px;
-  height:540px;
+  width:240px;
+  height:723px;
   background:var(--panel);
   border-radius:12px;
   display:grid;
@@ -110,37 +143,26 @@ body{
   box-shadow:0 8px 30px rgba(0,0,0,0.5);
   border:1px solid rgba(255,255,255,0.04);
 }
+.carousel-view img{ width:100%; height:100%; object-fit:cover; }
 
-.carousel-view img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-}
+#prev, #next{ width:160px; opacity:0.3; }
 
-#prev, #next {
-  width: 240px;
-  opacity: 0.3;
-}
-
-/* actions */
-.template-actions{
-  text-align:center;
-  margin-top:12px;
-}
+/* ── TEMPLATE ACTIONS ── */
+.template-actions{ text-align:center; margin-top:12px; }
 
 .primary{
   background:linear-gradient(90deg,var(--accent),#00ffa6);
   color:#002;
   padding:12px 20px;
+  font-size: 30px;
   font-weight:700;
   border:none;
   border-radius:10px;
   cursor:pointer;
 }
 
-.choose-hint{color:var(--muted); margin-top:8px}
+.choose-hint{ color:var(--muted); margin-top:8px; }
 
-/* example usage small stack */
 .example-stack{
   display:flex;
   gap:10px;
@@ -148,7 +170,7 @@ body{
   margin-top:10px;
 }
 
-/* CAMERA STAGE */
+/* ── CAMERA STAGE ── */
 .live-row{
   display:flex;
   gap:20px;
@@ -182,19 +204,35 @@ video#camera{
   background:var(--accent);
   color:#001;
   padding:12px 20px;
-  font-size:18px;
+  font-size:25px;
   border-radius:10px;
   border:none;
   margin-top:10px;
   cursor:pointer;
 }
 
-.gridButton{
-  display: grid;
-  gap: 4px;
+.gridButton{ display:grid; gap:10px; }
+
+/* Tombol akhiri sesi */
+.end-session-btn{
+  background:linear-gradient(90deg,#ff4d7e,#ff8c42);
+  color:#fff;
+  padding:12px 20px;
+  font-size:16px;
+  font-weight:700;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  margin-top:6px;
+  animation: pulse-glow 2s infinite;
 }
 
-/* countdown big */
+@keyframes pulse-glow{
+  0%,100%{ box-shadow:0 0 0 rgba(255,77,126,0); }
+  50%    { box-shadow:0 0 16px rgba(255,77,126,0.5); }
+}
+
+/* ── COUNTDOWN ── */
 .countdown{
   position:fixed;
   left:50%;
@@ -209,7 +247,7 @@ video#camera{
   transition:opacity 0.12s;
 }
 
-/* popup */
+/* ── POPUP ── */
 .popup{
   position:fixed;
   inset:0;
@@ -220,36 +258,38 @@ video#camera{
   z-index:999;
 }
 
-.popup-inner{
-  width:90%;
-  max-width:980px;
-  text-align:center;
-}
-
+.popup-inner{ display:flex; justify-content: center; align-items:center; width:90%; max-width:980px; text-align:center; }
 .popup-inner img{
-  width: 500px;
+  width:300px;
   border-radius:10px;
   border:4px solid rgba(255,255,255,0.06);
 }
 
-/* popup buttons */
 .popup-actions{
-  margin-top:10px;
-  display:flex;
-  gap:12px;
+  margin-left:20px;
+  display: flex;
+  flex-direction: column;
+  gap:50px;
   justify-content:center;
 }
 
-.green{background:#00ff9d;color:#002;padding:10px 16px;border-radius:8px;border:none;cursor:pointer}
-.red{background:#ff4d7e;color:#002;padding:10px 16px;border-radius:8px;border:none;cursor:pointer}
+.green{ background:#00ff9d; color:#002; padding:10px 16px; border-radius:8px; border:none; font-size: 30px; width: 250px; height: 100px; cursor:pointer; }
+.red  { background:#ff4d7e; color:#002; padding:10px 16px; border-radius:8px; border:none; font-size: 30px; width: 250px; height: 100px; cursor:pointer; }
 
-/* saved list */
-#savedList{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
-.saved-item{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,0.02);padding:6px;border-radius:8px}
-.saved-item img{width:90px;height:auto;border-radius:6px;object-fit:cover}
-.saved-item .meta{font-size:12px;color:var(--muted)}
+/* ── SAVED LIST ── */
+#savedList{ display:flex; flex-direction:column; gap:8px; max-height:420px; overflow:auto; }
+.saved-item{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  background:rgba(255,255,255,0.02);
+  padding:6px;
+  border-radius:8px;
+}
+.saved-item img{ width:90px; height:auto; border-radius:6px; object-fit:cover; }
+.saved-item .meta{ font-size:12px; color:var(--muted); }
 
-/* shutter flash overlay */
+/* ── SHUTTER FLASH ── */
 .shutter-flash{
   position:fixed;
   inset:0;
@@ -261,11 +301,11 @@ video#camera{
   will-change:opacity;
 }
 
-/* five minute timer */
+/* ── TIMER ── */
 .five-min-timer{
-  display: inline-block;
-  position: sticky;
-  left: 80%;
+  display:inline-block;
+  position:sticky;
+  left:80%;
   text-align:center;
   font-size:30px;
   font-weight:700;
@@ -275,28 +315,95 @@ video#camera{
   border-radius:8px;
   border:1px solid rgba(255,255,255,0.04);
   box-shadow:0 6px 18px rgba(0,0,0,0.45);
-  transform-origin: center;
-  will-change: transform;
-  z-index: 100;
+  transform-origin:center;
+  will-change:transform;
+  z-index:100;
 }
 
-.timer-warning{
-  animation: scaleUp 1.2s infinite ease-in-out;
+.timer-warning{ animation: scaleUp 1.2s infinite ease-in-out; }
+
+@keyframes scaleUp{
+  0%   { transform:scale(1);   color:#fff; }
+  50%  { transform:scale(1.2); color:red;  }
+  100% { transform:scale(1);   color:#fff; }
 }
 
-@keyframes scaleUp {
-  0% { transform: scale(1); color: #fff; }
-  50% {
-    transform: scale(1.2);
-    color: red;
-  }
-  100% { transform: scale(1); color: #fff;}
+/* ── QR CODE SCREEN ── */
+.qr-stage{
+  max-width:700px;
+  margin:40px auto;
 }
 
-/* small responsiveness */
+.qr-container{
+  background:linear-gradient(180deg, rgba(255,255,255,0.03), transparent);
+  border:1px solid rgba(255,255,255,0.06);
+  border-radius:20px;
+  padding:48px 40px;
+  text-align:center;
+  box-shadow:0 16px 60px rgba(0,0,0,0.6);
+}
+
+.qr-state{ display:flex; flex-direction:column; align-items:center; gap:16px; }
+
+.qr-title{
+  font-size:36px;
+  font-weight:800;
+  margin:0;
+  background:linear-gradient(90deg,var(--accent),#00ffa6);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.qr-sub{ color:var(--muted); font-size:16px; margin:0; }
+
+.qr-code-wrap{
+  background:#fff;
+  border-radius:16px;
+  padding:16px;
+  margin:8px 0;
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+}
+.qr-code-wrap img{ width:300px; height:300px; display:block; }
+
+.qr-link{ font-size:13px; word-break:break-all; }
+
+.qr-actions{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:8px;
+}
+
+.qr-done-btn{
+  font-size:18px;
+  padding:14px 28px;
+  animation: pulse-glow 2s infinite;
+}
+
+.qr-auto-restart{
+  color:var(--muted);
+  font-size:14px;
+  margin:0;
+}
+.qr-auto-restart strong{ color:#fff; }
+
+/* Spinner */
+.qr-spinner{
+  width:64px;
+  height:64px;
+  border:5px solid rgba(0,234,255,0.15);
+  border-top-color:var(--accent);
+  border-radius:50%;
+  animation:spin 0.9s linear infinite;
+}
+@keyframes spin{ to{ transform:rotate(360deg); } }
+
+/* ── RESPONSIVE ── */
 @media (max-width:900px){
-  .live-row{flex-direction:column}
-  video#camera{width:100%}
-  .side-panel{width:100%}
-  .carousel-view{width:280px;height:420px}
+  .live-row{ flex-direction:column; }
+  video#camera{ width:100%; }
+  .side-panel{ width:100%; }
+  .carousel-view{ width:280px; height:420px; }
+  .qr-code-wrap img{ width:240px; height:240px; }
 }
