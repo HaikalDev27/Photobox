@@ -12,8 +12,8 @@ app.use(express.static("public"));
 
 // ── Google Drive OAuth2 setup ──────────────────────────────────────────────
 // Isi CLIENT_ID, CLIENT_SECRET, dan REDIRECT_URI sesuai Google Cloud Console kamu
-const CLIENT_ID     = "682257308252-kb7gkpu6e2u1cihpe7pt302d364oa1nt.apps.googleusercontent.com";
-const CLIENT_SECRET = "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";
+const CLIENT_ID     = "";
+const CLIENT_SECRET = "";
 const REDIRECT_URI  = "http://localhost:3000/oauth2callback";
 
 // Token disimpan di file lokal supaya tidak perlu login ulang tiap restart
